@@ -1,0 +1,123 @@
+
+================================================================================
+NLP SUMMARIZATION RESEARCH PROJECT - MULTI-MODEL ANALYSIS REPORT
+================================================================================
+
+1. OVERVIEW
+--------------------------------------------------------------------------------
+This report compares three summarization approaches:
+- Extractive (TF-IDF based)
+- PEGASUS (google/pegasus-cnn_dailymail)
+- FLAN-T5 (google/flan-t5-base)
+
+Dataset: CNN/DailyMail (500 articles)
+
+2. EVALUATION METRICS
+--------------------------------------------------------------------------------
+
+              Extractive    PEGASUS    FLAN-T5  PEGASUS-Diff  FLAN-Diff
+ROUGE-1         0.309289   0.355076   0.272112      0.045787  -0.037176
+ROUGE-2         0.115372   0.150912   0.093227      0.035540  -0.022145
+ROUGE-L         0.210555   0.262839   0.199217      0.052284  -0.011338
+BLEU-1         25.212921  32.205357  27.103880      6.992436   1.890959
+BLEU-2         14.773975  20.175534  15.243273      5.401559   0.469298
+BLEU-3         10.215088  14.590634  10.299536      4.375546   0.084448
+BLEU-4          7.633961  11.250550   7.591018      3.616588  -0.042943
+BERTScore-P     0.528686   0.563611   0.536817      0.034925   0.008131
+BERTScore-R     0.607419   0.612190   0.532612      0.004771  -0.074808
+BERTScore-F1    0.563739   0.585496   0.533099      0.021757  -0.030640
+
+3. KEY FINDINGS
+--------------------------------------------------------------------------------
+
+A. ROUGE Scores (Recall-Oriented):
+   - Measures content overlap and recall
+   - ROUGE-1: Unigram overlap
+   - ROUGE-2: Bigram overlap (more strict)
+   - ROUGE-L: Longest common subsequence
+   
+   Best ROUGE-1: PEGASUS (0.3551)
+   
+B. BLEU Scores (Precision-Oriented):
+   - Measures precision of generated summaries
+   - Higher n-grams = stricter matching
+   
+   Best BLEU-1: PEGASUS (32.2054)
+   
+C. BERTScore (Semantic Similarity):
+   - Measures deep semantic similarity using DeBERTa-XLarge
+   - Captures meaning even when wording differs
+   - Most important for understanding true quality
+   
+   Best BERTScore-F1: PEGASUS (0.5855)
+
+4. MODEL COMPARISON
+--------------------------------------------------------------------------------
+
+EXTRACTIVE METHOD (TF-IDF):
+Strengths:
+  ✓ Fast and computationally efficient
+  ✓ Factually accurate (uses original sentences)
+  ✓ No hallucination risk
+  ✓ Interpretable and explainable
+
+Weaknesses:
+  ✗ May lack coherence between sentences
+  ✗ Cannot paraphrase or simplify
+  ✗ Limited by original sentence structure
+
+PEGASUS (google/pegasus-cnn_dailymail):
+Strengths:
+  ✓ Pre-trained specifically for summarization
+  ✓ Good balance of quality and speed
+  ✓ Can paraphrase and simplify
+  ✓ Coherent output
+
+Weaknesses:
+  ✗ Computationally expensive
+  ✗ Risk of hallucination
+  ✗ Requires GPU for efficiency
+
+FLAN-T5 (google/flan-t5-base):
+Strengths:
+  ✓ Instruction-tuned for better following
+  ✓ Versatile multi-task model
+  ✓ Good generalization
+
+Weaknesses:
+  ✗ May be less specialized for summarization
+  ✗ Requires careful prompt engineering
+  ✗ Computationally expensive
+
+5. RECOMMENDATIONS
+--------------------------------------------------------------------------------
+
+Use EXTRACTIVE when:
+- Speed and efficiency are critical
+- Factual accuracy is paramount
+- Resources are limited
+- Interpretability is required
+
+Use PEGASUS when:
+- Quality and coherence are most important
+- Summarization-specific task
+- GPU resources available
+- Natural language output is valued
+
+Use FLAN-T5 when:
+- Multi-task capabilities needed
+- Instruction following is important
+- Flexibility in output format required
+
+6. FUTURE WORK
+--------------------------------------------------------------------------------
+- Hybrid approaches combining extractive and abstractive
+- Fine-tuning models on domain-specific data
+- Exploring other evaluation metrics (METEOR, etc.)
+- Human evaluation studies
+- Cross-domain generalization testing
+- Ensemble methods combining multiple models
+
+================================================================================
+END OF REPORT
+================================================================================
